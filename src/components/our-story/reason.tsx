@@ -188,7 +188,7 @@ export function OurStoryReason() {
               approval and licence purchase. Swap the file once licensed. */}
           <div className="relative aspect-3/2 overflow-hidden rounded-none bg-lavender lg:col-start-1 lg:row-start-2 lg:mt-10 lg:self-end">
             <Image
-              src="/images/reason-women-brick-wall.jpg"
+              src="/images/womens-health.jpg"
               alt="Five women of different ages and ethnicities sitting side by side against a brick wall, smiling at the camera"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
