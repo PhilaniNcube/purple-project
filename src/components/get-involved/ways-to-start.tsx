@@ -70,7 +70,7 @@ export function WaysToStart() {
         {/* Volunteers — men and women high-fiving over donation parcels. */}
         <div className="relative mt-12 aspect-4/3 overflow-hidden rounded-2xl bg-brand-200 sm:aspect-16/9 lg:mt-16 lg:aspect-[2.35/1]">
           <Image
-            src="/images/volunteers-preview.webp"
+            src="/images/get-involved-3.webp"
             alt="Volunteers in a park sharing a high five while sorting parcels for donation"
             fill
             sizes="(min-width: 1024px) 1200px, 100vw"
