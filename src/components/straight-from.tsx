@@ -26,8 +26,8 @@ gsap.registerPlugin(useGSAP, DrawSVGPlugin);
  * as strokes and split into its subpaths so each letter draws on in turn.
  */
 
-/** Hosted founder video URL; set when the video is ready to enable playback. */
-const VIDEO_URL: string | undefined = undefined;
+/** Founder interview footage, served from `public/videos`. */
+const VIDEO_URL = "/videos/founder.mp4";
 
 /** Mask-path geometry from the exported "STRAIGHT FROM" artwork. */
 const OUTLINE_PATH =
@@ -149,11 +149,11 @@ export function StraightFrom() {
             </p>
           </div>
 
-          {/* Video poster — /images/founder.webp with a scrim and play overlay
-              until the hosted video URL is wired up. */}
+          {/* Founder video — the poster (with scrim and play overlay) swaps for
+              the interview on click, so nothing downloads until then. */}
           <div className="mt-12 flex justify-center sm:mt-16">
             <div className="relative w-full max-w-3xl overflow-hidden rounded-3xl bg-night shadow-2xl">
-              {VIDEO_URL && isPlaying ? (
+              {isPlaying ? (
                 <video
                   src={VIDEO_URL}
                   poster="/images/founder.webp"
@@ -162,19 +162,15 @@ export function StraightFrom() {
                   playsInline
                   className="aspect-video w-full object-cover object-[50%_35%]"
                 />
-              ) : VIDEO_URL ? (
+              ) : (
                 <button
                   type="button"
                   onClick={() => setIsPlaying(true)}
-                  aria-label="Play founder video"
+                  aria-label="Play the founder's video"
                   className="group relative block w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
                 >
                   <FounderPosterArtwork />
                 </button>
-              ) : (
-                <div className="group relative block w-full">
-                  <FounderPosterArtwork />
-                </div>
               )}
             </div>
           </div>
