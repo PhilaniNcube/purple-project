@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { Container, Section } from "@/components/ds";
+import { StatCard, type Stat } from "@/components/the-numbers-card";
 import { Button } from "@/components/ui/button";
 
 /**
@@ -11,37 +11,18 @@ import { Button } from "@/components/ui/button";
  * watermark (heavy sans + italic serif, in a pale lavender) sitting behind a
  * row of five figures.
  *
- * Each figure is a two-sided card. The front sets the figure as the brand's
- * two-voice lockup — a heavy display number with an italic serif accent — and
- * hovering (or keyboard-focusing) it turns 180° about the vertical hinge to
- * reveal the description on the reverse. A `perspective` on the card gives the
- * turn depth, so it reads as an object rotating in space rather than a flat
- * squash.
+ * Each figure is a two-sided card (see `the-numbers-card.tsx`). The front sets
+ * the figure as the brand's two-voice lockup — a heavy display number with an
+ * italic serif accent — and revealing the reverse shows the description.
  *
- * The reverse face is pre-rotated by the same 180° (`back` below), so once the
- * shell finishes turning it lands upright and facing the viewer;
- * `backface-visibility: hidden` keeps it invisible until then.
- *
- * Motion is progressive: under `prefers-reduced-motion` the shell never
- * rotates and the description simply cross-fades in, so the copy stays
- * reachable without any movement.
+ * A pointer device turns the card 180° about the vertical hinge on hover, with
+ * a `perspective` on the card so it reads as an object rotating in space. Touch
+ * screens have no hover, so there the front is a sticker: its bottom-right
+ * corner is already peeled back, and a tap peels the whole front away to expose
+ * the description underneath. Motion is progressive: under
+ * `prefers-reduced-motion` the card never turns or peels and the description
+ * simply cross-fades in, so the copy stays reachable without any movement.
  */
-
-type Stat = {
-  /** The headline figure, set in the heavy display face. */
-  value: string;
-  /** The italic serif accent. Omitted for a bare figure. */
-  accent?: string;
-  /**
-   * Where the accent sits: `inline` for a superscript-style unit beside the
-   * figure, `below` for a caption tucked under it (e.g. "1.5" + "million+").
-   * Defaults to `below`.
-   */
-  accentPlacement?: "inline" | "below";
-  label: string;
-  /** The figure's artwork, with the intrinsic size `next/image` needs. */
-  icon: { src: string; width: number; height: number };
-};
 
 const STATS: Stat[] = [
   {
@@ -78,92 +59,6 @@ const STATS: Stat[] = [
     icon: { src: "/images/ribbon.svg", width: 56, height: 56 },
   },
 ];
-
-/**
- * The card turn, shared by every figure.
- *
- * - `shell` — the transform the card performs on hover/focus (plus its timing).
- * - `back`  — the same turn pre-applied to the reverse face so it lands upright
- *   and facing the viewer once the shell has turned.
- *
- * Both are `motion-safe:` so reduced-motion visitors are never rotated; the
- * cross-fade fallback lives on the faces.
- */
-type Reveal = { shell: string; back: string };
-
-const REVEAL: Reveal = {
-  shell:
-    "duration-500 ease-out-quart motion-safe:group-hover:[transform:rotateY(180deg)] motion-safe:group-focus-within:[transform:rotateY(180deg)]",
-  back: "motion-safe:[transform:rotateY(180deg)]",
-};
-
-const FACE =
-  "absolute inset-0 flex flex-col items-center rounded-2xl border p-4 text-center [backface-visibility:hidden] motion-reduce:transition-opacity";
-
-function StatCard({
-  value,
-  accent,
-  accentPlacement = "below",
-  label,
-  icon,
-}: Stat) {
-  return (
-    // The card's own perspective gives its turn depth. It's focusable so the
-    // description is reachable without a pointer.
-    <div
-      tabIndex={0}
-      className="group rounded-2xl outline-none perspective:[1000px] focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
-    >
-      <div
-        className={`relative min-h-50 transform-3d transition-transform will-change-transform motion-reduce:transition-none ${REVEAL.shell}`}
-      >
-        {/* Front — the figure, set as the brand's two-voice lockup. */}
-        <div
-          className={`${FACE} justify-start border-brand-200/70 bg-lavender/60 motion-reduce:group-hover:opacity-0 motion-reduce:group-focus-within:opacity-0`}
-        >
-          {accentPlacement === "inline" ? (
-            <span className="flex items-start font-heading text-display-lg text-primary">
-              {value}
-              {accent ? (
-                <span className="mt-[0.06em] ml-0.5 font-display text-script-md italic text-brand-400">
-                  {accent}
-                </span>
-              ) : null}
-            </span>
-          ) : (
-            <span className="flex flex-col items-start">
-              <span className="font-heading text-display-lg text-primary">
-                {value}
-              </span>
-              {accent ? (
-                <span className="-mt-[0.24em] font-display text-script-md italic text-brand-400">
-                  {accent}
-                </span>
-              ) : null}
-            </span>
-          )}
-        </div>
-
-        {/* Reverse — the description, revealed by the turn. */}
-        <div
-          className={`${FACE} justify-center gap-4 border-brand-800/30 bg-brand-700 text-white/95 shadow-brand motion-reduce:opacity-0 motion-reduce:group-hover:opacity-100 motion-reduce:group-focus-within:opacity-100 ${REVEAL.back}`}
-        >
-          <Image
-            src={icon.src}
-            alt={value}
-            aria-hidden
-            width={icon.width}
-            height={icon.height}
-            className="h-auto max-w-full"
-          />
-          <span className="max-w-[28ch] text-sm leading-relaxed text-balance">
-            {label}
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export function TheNumbers() {
   return (

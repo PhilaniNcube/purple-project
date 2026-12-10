@@ -4,6 +4,16 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Where the pointer cannot hover — phones and tablets. Tailwind already keeps
+   `hover:` inside `(hover: hover)`; this variant names the other side so touch
+   affordances (see the numbers cards) can be shown only where they are needed. */
+@custom-variant no-hover (@media (hover: none));
+
+/* Pointer devices that can both hover and animate: the only ones that turn a
+   "numbers" card in 3D. Touch screens and reduced-motion visitors get flat
+   fallbacks (a peel and a cross-fade respectively). */
+@custom-variant turn-device (@media (hover: hover) and (prefers-reduced-motion: no-preference));
+
 /* ==========================================================================
    PURPLE PROJECT — DESIGN TOKENS
    --------------------------------------------------------------------------
@@ -454,6 +464,42 @@
     var(--color-brand-500),
     var(--color-brand-900)
   );
+}
+
+/* ==========================================================================
+   "THE NUMBERS" — TOUCH PEEL
+   --------------------------------------------------------------------------
+   A pointer device turns a card on hover. A touch screen has no hover, so the
+   card becomes a sticker instead: the front face carries a diagonal mask whose
+   bottom-right corner is already peeled back, showing the purple reverse
+   underneath. Tapping sweeps the mask edge across the card and peels the front
+   away; tapping again sticks it back down.
+
+   `--stat-peel` is the mask edge. Registering it as a `<percentage>` lets the
+   edge interpolate — the gradient itself never changes, only the stop it reads.
+   The card's flat faces (the 3D turn is gated on `turn-device`) are what make
+   the reverse a real layer underneath rather than the far side of a hinge.
+   ========================================================================== */
+@property --stat-peel {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .stat-card__front {
+    --stat-peel: 6%;
+    mask-image: linear-gradient(
+      315deg,
+      transparent var(--stat-peel),
+      #000 var(--stat-peel)
+    );
+    transition: --stat-peel 500ms var(--ease-out-quart);
+  }
+
+  .stat-card[aria-expanded="true"] .stat-card__front {
+    --stat-peel: 100%;
+  }
 }
 
 /* ==========================================================================
