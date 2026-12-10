@@ -103,7 +103,7 @@ export function OurStoryReason() {
             in source order — heading, copy, then the photograph. */}
         <div
           ref={root}
-          className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-0"
+          className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-0"
         >
           {/* Headline lockup */}
           <div className="relative lg:col-start-1 lg:row-start-1">
@@ -180,10 +180,12 @@ export function OurStoryReason() {
             </p>
           </div>
 
-          {/* Editorial photograph — closes the band, flush with its bottom edge.
-              Ratio matches the source file (16:9) so `object-cover` does not
-              crop the women at the edges of the group. */}
-          <div className="relative aspect-video overflow-hidden rounded-none bg-lavender lg:col-start-1 lg:row-start-2 lg:mt-10 lg:self-end">
+          {/* Editorial photograph — sits directly beneath the headline, with the
+              same breathing room as the copy alongside it, rather than being
+              pushed to the band's bottom edge (which left a dead gap above it).
+              Slightly taller on desktop (3:2) so it fills more of the column
+              without the heavy side-crop a full-height frame would need. */}
+          <div className="relative aspect-video overflow-hidden rounded-none bg-lavender lg:col-start-1 lg:row-start-2 lg:mt-10 lg:aspect-3/2 lg:self-start">
             <Image
               src="/images/our-reason.webp"
               alt="Seven women of different ages and ethnicities standing close together, smiling at the camera"
