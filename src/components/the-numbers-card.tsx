@@ -47,11 +47,12 @@ const FACE =
  * A single figure in "The numbers".
  *
  * Pointer devices turn the card on hover, or pin it open with a click. Touch
- * screens have no hover, so the card becomes a sticker: the front's bottom
- * right corner is already peeled back (masked away, showing the purple reverse
- * underneath), tapping peels the whole front away along that diagonal, and
- * tapping again sticks it back down. `--stat-peel` drives the mask edge; see
- * the "touch peel" block in globals.css.
+ * screens have no hover, so the card becomes a dog-eared page: the front's
+ * bottom-right corner is already folded back — masked away to show the purple
+ * reverse underneath, with the flap resting just inside the crease — and a tap
+ * peels the whole front away along that diagonal. Tapping again folds it back
+ * down. `--stat-peel` drives the mask edge; see the "touch peel" block in
+ * globals.css.
  *
  * The two interactions share `aria-expanded`, and the reverse is described by
  * the button, so screen readers get the figure, its state and its description
@@ -126,6 +127,11 @@ export function StatCard({
               ) : null}
             </span>
           )}
+
+          {/* The folded corner itself: the mask has already cut the page's
+              corner away, and this element's two pseudo-layers are the flap
+              (inset) and its paper edge. Hidden unless the peel is active. */}
+          <span aria-hidden className="stat-card__dogear" />
 
           {/* Touch-only affordance, tucked opposite the peeled corner. Pointer
               visitors have hover, which needs no label. */}
