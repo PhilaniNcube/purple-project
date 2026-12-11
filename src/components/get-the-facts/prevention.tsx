@@ -56,7 +56,7 @@ export function Prevention() {
             HPV, the human papillomavirus, is behind virtually all cervical cancers, and two types, 16 and 18, cause around 70% of cases worldwide. Persistent infection with cancer-causing types can also lead to anal, penile and oropharyngeal (throat) cancers.
           </p>
           <p>
-            South Africa has offered the HPV vaccine through public schools since 2014, to eligible girls aged 9 to 15, and has reached about 3.6 million girls to date. Since October 2024, one dose has been enough for most girls. Vaccination is now being extended to private and independent schools by the Departments of Health and Basic Education, and girls who missed their dose can still catch up. It is working: in a South African study, HPV 16 and 18 infections fell by 83% among girls eligible for the vaccine, including girls living with HIV. Vaccinating boys may follow, depending on cost.
+            South Africa has offered the HPV vaccine through public schools since 2014, to eligible girls aged 9 to 15, and has reached about 3.6 million girls to date. Since October 2024, one dose has been proven to be enough for most girls. Vaccination is now being extended to private and independent schools by the Departments of Health and Basic Education, and girls who missed their dose can still catch up. It is working: in a South African study, HPV 16 and 18 infections fell by 83% among girls eligible for the vaccine, including girls living with HIV. Vaccinating boys may follow, depending on cost.
           </p>
 
         </div>

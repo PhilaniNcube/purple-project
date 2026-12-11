@@ -48,13 +48,13 @@ export function Signs() {
               <span className="block text-foreground">The signs.</span>
             </h2>
 
-            <div className="lg:pl-34">
+            <div className="">
               <p className="mt-8 max-w-xl font-display text-lg leading-snug font-bold italic text-pretty text-foreground">
                 Early on, these cancers can be quiet, or look like everyday
                 things. These are worth getting checked:
               </p>
 
-              <ul className="mt-6 max-w-xl list-disc space-y-0.5 pl-5 text-sm leading-snug text-ink-800 marker:text-ink-400">
+              <ul className="mt-6 max-w-xl list-disc pl-5 space-y-0.5 text-sm leading-snug text-ink-800 marker:text-ink-400">
                 {SIGNS.map((sign) => (
                   <li key={sign}>{sign}</li>
                 ))}
