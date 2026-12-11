@@ -7,8 +7,9 @@ import { Button } from "@/components/ui/button";
 /**
  * Share your story hero.
  *
- * Three women standing close together, washed to brand violet so the
- * photograph reads as a warm, human ground for the headline. The lockup keeps
+ * Portrait of two women — matching the "Your story matters" section on Get
+ * Involved — washed to brand violet so the photograph reads as a warm, human
+ * ground for the headline. The lockup keeps
  * the brand's two voices — the stroke-only "YOUR STORY" answered by the italic
  * serif "matters." — then the invitation in two short measures: who the story
  * can help, and how much of it to share.
@@ -24,13 +25,13 @@ export function ShareStoryHero() {
       className="relative isolate flex min-h-svh w-full flex-col overflow-hidden bg-brand-900 text-white"
     >
       <Image
-        src="/images/reason.jpg"
+        src="/images/faces.webp"
         alt=""
         aria-hidden
         fill
         priority
         sizes="100vw"
-        className="-z-20 object-cover object-[50%_24%]"
+        className="-z-20 object-cover object-[50%_40%]"
       />
 
       {/* Violet wash, then neutral scrims for contrast. */}
