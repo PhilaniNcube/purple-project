@@ -2,6 +2,7 @@ import { getAllPublishedResources } from "@/lib/resources";
 import { labelForResourceType } from "@/lib/resource-format";
 import {
   CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
   FOUNDER,
   REGISTRATIONS,
   SITE_DESCRIPTION,
@@ -63,6 +64,7 @@ Purple Project is a South African non-profit movement founded in 2022. We break 
 - NPC registration number: ${REGISTRATIONS.npc}
 - Service area: South Africa (national)
 - Contact: ${CONTACT_EMAIL}
+- Phone / WhatsApp: ${CONTACT_PHONE_DISPLAY}
 - Website: ${SITE_URL}
 - Social profiles: ${SOCIAL_PROFILES.join(", ")}
 

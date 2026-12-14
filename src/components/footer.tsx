@@ -6,6 +6,7 @@ import { connection } from "next/server";
 import { cn } from "cn";
 
 import { Container, Section } from "@/components/ds";
+import { WHATSAPP_URL } from "@/lib/seo";
 
 /* -------------------------------------------------------------------------- */
 /* Social marks                                                               */
@@ -90,7 +91,7 @@ type SocialLink = {
   icon: React.ComponentType<React.ComponentProps<"svg">>;
 };
 
-/** Placeholder handles — swap for the real profiles when they are live. */
+/** Social profiles for the movement. */
 const socialLinks: SocialLink[] = [
   {
     label: "Facebook",
@@ -114,7 +115,7 @@ const socialLinks: SocialLink[] = [
   },
   {
     label: "WhatsApp",
-    href: "https://wa.me/27000000000",
+    href: WHATSAPP_URL,
     icon: WhatsAppIcon,
   },
 ];
@@ -158,10 +159,9 @@ const footerColumns: FooterColumn[] = [
   {
     heading: "Contact",
     links: [
-      { label: "WhatsApp", href: "https://wa.me/27000000000" },
+      { label: "WhatsApp", href: WHATSAPP_URL },
       { label: "Email us", href: "mailto:desk@purpleproject.co.za" },
       { label: "FAQs", href: "/faqs" },
-      // Placeholder inbox — swap for the real address.
     ],
   },
 ];

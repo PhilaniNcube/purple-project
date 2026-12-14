@@ -54,11 +54,16 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const verification: Metadata["verification"] = {};
-
-if (process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION) {
-  verification.google = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
-}
+/**
+ * Search Console ownership token.
+ *
+ * Hard-coded because the property is fixed to the production domain and the
+ * verification tag must survive any environment that deploys the marketing
+ * site. Bing remains optional through `NEXT_PUBLIC_BING_SITE_VERIFICATION`.
+ */
+const verification: Metadata["verification"] = {
+  google: "SwDZ_Tw0-9gqIhe4uS1Q8gjpbm32XBDdLBvaD6Ho8uA",
+};
 
 if (process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION) {
   verification.other = {

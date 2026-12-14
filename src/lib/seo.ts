@@ -53,6 +53,9 @@ export const SITE_KEYWORDS = [
 ];
 
 export const CONTACT_EMAIL = "desk@purpleproject.co.za";
+export const CONTACT_PHONE = "+27787268786";
+export const CONTACT_PHONE_DISPLAY = "+27 78 726 8786";
+export const WHATSAPP_URL = "https://wa.me/27787268786";
 
 export const SOCIAL_PROFILES = [
   "https://www.facebook.com/purpleprojectcancerawareness",
@@ -133,6 +136,7 @@ export function organizationSchema(): JsonLdNode {
     },
     founder: { "@id": FOUNDER_ID },
     email: CONTACT_EMAIL,
+    telephone: CONTACT_PHONE,
     sameAs: SOCIAL_PROFILES,
     address: {
       "@type": "PostalAddress",
@@ -163,6 +167,7 @@ export function organizationSchema(): JsonLdNode {
       "@type": "ContactPoint",
       contactType: "customer support",
       email: CONTACT_EMAIL,
+      telephone: CONTACT_PHONE,
       availableLanguage: "English",
     },
     knowsAbout: [
