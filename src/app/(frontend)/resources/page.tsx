@@ -3,7 +3,8 @@ import Link from "next/link";
 import type { Where } from "payload";
 import { cn } from "cn";
 
-import { Container, Display, Eyebrow, Section } from "@/components/ds";
+import { Container, Section } from "@/components/ds";
+import { ResourcesHero } from "@/components/resources/hero";
 import { ResourceCard } from "@/components/resources/resource-card";
 import { PageSchema } from "@/components/seo/page-schema";
 import { getEngagementCountsForResources } from "@/lib/engagement";
@@ -62,6 +63,7 @@ function FilterChip({
   return (
     <Link
       href={href}
+      scroll={false}
       aria-current={active ? "page" : undefined}
       className={cn(
         "inline-flex items-center rounded-none border px-3 py-1.5 font-heading text-[0.7rem] font-semibold tracking-[0.14em] uppercase transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
@@ -151,33 +153,11 @@ export default async function ResourcesPage({ searchParams }: Args) {
         ]}
       />
 
-      {/* Header */}
-      <Section padding="none" tone="light" className="pt-32 pb-12 sm:pt-40">
-        <Container size="wide">
-          <Eyebrow className="text-primary" rule>
-            Resources
-          </Eyebrow>
-          <h1 className="mt-5 flex flex-col items-start">
-            <Display as="span" size="md" className="text-brand-950">
-              Share the knowledge
-            </Display>
-            <span className="text-brand-700 font-display italic">
-              protect women.
-            </span>
-          </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            {activeCategory?.description ??
-              "Browse articles, guides and reports on gynaecological cancer, chosen for patients, supporters and healthcare partners."}
-          </p>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            We strive to share information that is fact-checked and
-            evidence-based, backed by reputable medical sources.
-          </p>
-        </Container>
-      </Section>
+      <ResourcesHero description={activeCategory?.description} />
 
       {/* Filters */}
       <Section
+        id="resources"
         padding="none"
         tone="muted"
         className="border-y border-border py-5"
@@ -268,6 +248,7 @@ export default async function ResourcesPage({ searchParams }: Args) {
               {hasFilters ? (
                 <Link
                   href="/resources"
+                  scroll={false}
                   className="mt-6 inline-flex items-center rounded-none border border-primary/35 px-4 py-2 font-heading text-[0.7rem] font-semibold tracking-[0.14em] text-primary uppercase transition-colors hover:bg-primary/5"
                 >
                   Clear filters

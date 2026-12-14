@@ -205,6 +205,7 @@ export function Navigation() {
    *  first pixel. */
   const isOverHero =
     pathname === "/" ||
+    pathname === "/resources" ||
     pathname.startsWith("/our-story") ||
     pathname.startsWith("/get-the-facts") ||
     pathname.startsWith("/get-involved") ||
