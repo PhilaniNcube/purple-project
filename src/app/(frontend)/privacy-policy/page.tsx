@@ -1,16 +1,32 @@
 import type { Metadata } from "next";
 
 import { LegalPage } from "@/components/legal-page";
+import { PageSchema } from "@/components/seo/page-schema";
+import { pageMetadata, SITE_LAST_REVIEWED } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy policy",
   description:
-    "How Purple Project collects, uses and protects personal information, in line with South Africa’s Protection of Personal Information Act.",
-};
+    "How Purple Project collects, uses and protects personal information, in line with South Africa's Protection of Personal Information Act.",
+  path: "/privacy-policy",
+  modifiedTime: SITE_LAST_REVIEWED,
+});
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPage
+    <>
+      <PageSchema
+        path="/privacy-policy"
+        name="Privacy policy"
+        description="How Purple Project collects, uses and protects personal information under South Africa's POPIA."
+        dateModified={SITE_LAST_REVIEWED}
+        breadcrumb={[
+          { name: "Home", path: "/" },
+          { name: "Privacy policy", path: "/privacy-policy" },
+        ]}
+      />
+
+      <LegalPage
       title="Privacy policy"
       intro="We only ask for what we need, and we treat it with care. This policy explains what information Purple Project collects, why we collect it and what you can ask us to do with it."
       updated="28 October 2026"
@@ -90,5 +106,6 @@ export default function PrivacyPolicyPage() {
         },
       ]}
     />
+    </>
   );
 }

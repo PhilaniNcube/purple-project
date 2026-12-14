@@ -79,3 +79,29 @@ export async function getLatestResources({
 
   return docs
 }
+
+/**
+ * Every published resource, used by the sitemap and `llms.txt`.
+ *
+ * The cap is high enough for the collection's expected size but still bounded,
+ * so a runaway import cannot generate an unbounded sitemap. Cached for hours and
+ * tagged alongside the public listing, so a CMS publish refreshes all three.
+ */
+export async function getAllPublishedResources(): Promise<Resource[]> {
+  'use cache'
+  cacheLife('hours')
+  cacheTag('resources')
+
+  const payload = await getPayloadClient()
+
+  const { docs } = await payload.find({
+    collection: 'resources',
+    depth: 1,
+    limit: 1000,
+    overrideAccess: false,
+    sort: '-publishDate',
+    where: { _status: { equals: 'published' } },
+  })
+
+  return docs
+}

@@ -5,14 +5,25 @@ import { ArrowRight } from "lucide-react";
 
 import { Container, Display, Eyebrow, Script, Section } from "@/components/ds";
 import { PageHero } from "@/components/page-hero";
+import { PageSchema } from "@/components/seo/page-schema";
 import { Button } from "@/components/ui/button";
 import { PARTNERS } from "@/lib/partners";
+import { itemListSchema, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Partners",
   description:
-    "The organisations Purple Project works alongside in the fight against gynaecological cancer.",
-};
+    "The organisations Purple Project works alongside in South Africa, including CANSA, Cancer Alliance, Project Flamingo, Project ECHO and CHOC.",
+  path: "/partners",
+  keywords: [
+    "Purple Project partners",
+    "CANSA",
+    "Cancer Alliance South Africa",
+    "Project Flamingo",
+    "Project ECHO",
+    "CHOC",
+  ],
+});
 
 const DESCRIPTIONS: Record<string, string> = {
   "Cancer Alliance":
@@ -26,6 +37,25 @@ const DESCRIPTIONS: Record<string, string> = {
 export default function PartnersPage() {
   return (
     <main className="flex flex-1 flex-col">
+      <PageSchema
+        path="/partners"
+        name="Purple Project partners"
+        description="The organisations Purple Project works alongside in South Africa."
+        type="CollectionPage"
+        breadcrumb={[
+          { name: "Home", path: "/" },
+          { name: "Our story", path: "/our-story" },
+          { name: "Partners", path: "/partners" },
+        ]}
+        include={[
+          itemListSchema({
+            path: "/partners",
+            name: "Purple Project partner organisations",
+            items: PARTNERS.map(({ name }) => ({ name })),
+          }),
+        ]}
+      />
+
       <PageHero
         eyebrow="Partners"
         title="Stronger"

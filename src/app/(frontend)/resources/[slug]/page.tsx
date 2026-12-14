@@ -9,11 +9,13 @@ import { ArrowLeft, Download, ExternalLink } from 'lucide-react'
 import { Container, Display, Section } from '@/components/ds'
 import { CommentsSection } from '@/components/resources/comments-section'
 import { EngagementBar } from '@/components/resources/engagement-bar'
+import { PageSchema } from '@/components/seo/page-schema'
 import { Badge } from '@/components/ui/badge'
 import { buttonVariants } from '@/components/ui/button'
 import { getEngagementCounts, hasVisitorLiked, readVisitorId } from '@/lib/engagement'
 import { getPayloadClient } from '@/lib/payload'
 import { formatPublishDate, labelForResourceType } from '@/lib/resource-format'
+import { absoluteUrl, articleSchema, pageMetadata } from '@/lib/seo'
 import type { Category, Resource } from '@/payload-types'
 
 // TODO: Cache Components adoption. Refactor this route so this opt-out can be removed.
@@ -43,16 +45,56 @@ async function findResource(slug: string, depth: number): Promise<Resource | und
   return docs[0]
 }
 
+function coverOf(resource: Resource) {
+  return typeof resource.coverImage === 'object' && resource.coverImage !== null
+    ? resource.coverImage
+    : null
+}
+
+function coverUrlOf(resource: Resource): string | undefined {
+  const cover = coverOf(resource)
+
+  return cover?.sizes?.feature?.url ?? cover?.url ?? undefined
+}
+
 export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const { slug } = await params
   const resource = await findResource(slug, 1)
 
-  if (!resource) return { title: 'Resource not found' }
+  if (!resource) {
+    return {
+      title: 'Resource not found',
+      robots: { index: false, follow: false },
+    }
+  }
 
-  return {
+  const cover = coverOf(resource)
+  const image = coverUrlOf(resource)
+
+  return pageMetadata({
     title: resource.title,
     description: resource.seoDescription ?? resource.summary,
-  }
+    path: `/resources/${resource.slug}`,
+    type: 'article',
+    publishedTime: resource.publishDate ?? undefined,
+    modifiedTime: resource.updatedAt,
+    authors: ['Purple Project'],
+    keywords: (resource.tags ?? [])
+      .map((tag) => tag.label)
+      .filter((label): label is string => Boolean(label)),
+    ...(image
+      ? {
+          images: [
+            {
+              url: absoluteUrl(image),
+              alt: cover?.alt ?? resource.title,
+              width: cover?.sizes?.feature?.width ?? undefined,
+              height: cover?.sizes?.feature?.height ?? undefined,
+            },
+          ],
+        }
+      : {}),
+  })
 }
 
 const asCategory = (value: Category | number): Category | null =>
@@ -90,6 +132,36 @@ export default async function ResourcePage({ params }: Args) {
 
   return (
     <main className="flex flex-1 flex-col">
+      <PageSchema
+        path={`/resources/${resource.slug}`}
+        name={resource.title}
+        description={resource.seoDescription ?? resource.summary}
+        datePublished={resource.publishDate ?? undefined}
+        dateModified={resource.updatedAt}
+        breadcrumb={[
+          { name: 'Home', path: '/' },
+          { name: 'Resources', path: '/resources' },
+          {
+            name: resource.title,
+            path: `/resources/${resource.slug}`,
+          },
+        ]}
+        include={[
+          articleSchema({
+            path: `/resources/${resource.slug}`,
+            headline: resource.title,
+            description: resource.seoDescription ?? resource.summary,
+            image: coverUrl ? absoluteUrl(coverUrl) : undefined,
+            datePublished: resource.publishDate ?? undefined,
+            dateModified: resource.updatedAt,
+            section: categories[0]?.title,
+            keywords: tags
+              .map((tag) => tag.label)
+              .filter((label): label is string => Boolean(label)),
+          }),
+        ]}
+      />
+
       <Section padding="none" tone="light" className="pt-32 pb-12 sm:pt-40">
         <Container size="sm">
           <Link

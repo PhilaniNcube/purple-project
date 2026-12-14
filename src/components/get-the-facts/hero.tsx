@@ -60,7 +60,7 @@ export function FactsHero() {
           </span>
         </h1>
 
-        <p className="mt-8 max-w-6xl text-base leading-relaxed text-pretty text-white/85">
+        <p className="mt-8 max-w-6xl text-base leading-relaxed text-pretty text-white/85" data-speakable>
           Five gynaecological cancers. Most people have only heard of one.
         </p>
         <p className="max-w-6xl text-base leading-relaxed text-pretty text-white/85">

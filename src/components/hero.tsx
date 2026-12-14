@@ -82,7 +82,7 @@ export function Hero() {
           </span>
         </h1>
 
-        <p className="mt-8 max-w-md text-base leading-relaxed text-white/80 sm:text-lg">
+        <p className="mt-8 max-w-md text-base leading-relaxed text-white/80 sm:text-lg" data-speakable>
           Join a movement breaking the stigma around gynaecological cancer and sparking life-saving conversations.
         </p>
 

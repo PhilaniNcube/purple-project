@@ -5,19 +5,28 @@ import { cn } from "cn";
 
 import { Container, Display, Eyebrow, Section } from "@/components/ds";
 import { ResourceCard } from "@/components/resources/resource-card";
+import { PageSchema } from "@/components/seo/page-schema";
 import { getEngagementCountsForResources } from "@/lib/engagement";
 import { getPayloadClient } from "@/lib/payload";
+import { itemListSchema, pageMetadata } from "@/lib/seo";
 import { resourceTypeOptions, type ResourceType } from "@/lib/resource-types";
 
 // TODO: Cache Components adoption. Refactor this route so this opt-out can be removed.
 // See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
 export const instant = false;
 
-export const metadata: Metadata = {
-  title: "Resources",
+export const metadata: Metadata = pageMetadata({
+  title: "Gynaecological cancer resources",
   description:
-    "Articles, papers, guides and reports on gynaecological cancer — curated by the Purple Project team.",
-};
+    "Evidence-based articles, papers, guides and reports on gynaecological cancer, curated by the Purple Project team in South Africa.",
+  path: "/resources",
+  keywords: [
+    "gynaecological cancer resources",
+    "cervical cancer information",
+    "HPV resources South Africa",
+    "cancer patient guides",
+  ],
+});
 
 type Args = {
   searchParams: Promise<{
@@ -121,6 +130,27 @@ export default async function ResourcesPage({ searchParams }: Args) {
 
   return (
     <main className="flex flex-1 flex-col">
+      <PageSchema
+        path="/resources"
+        name="Gynaecological cancer resources"
+        description="Articles, papers, guides and reports on gynaecological cancer, curated by the Purple Project team."
+        type="CollectionPage"
+        breadcrumb={[
+          { name: "Home", path: "/" },
+          { name: "Resources", path: "/resources" },
+        ]}
+        include={[
+          itemListSchema({
+            path: "/resources",
+            name: "Purple Project resources",
+            items: resources.docs.map((resource) => ({
+              name: resource.title,
+              url: `/resources/${resource.slug}`,
+            })),
+          }),
+        ]}
+      />
+
       {/* Header */}
       <Section padding="none" tone="light" className="pt-32 pb-12 sm:pt-40">
         <Container size="wide">

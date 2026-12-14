@@ -1,16 +1,32 @@
 import type { Metadata } from "next";
 
 import { LegalPage } from "@/components/legal-page";
+import { PageSchema } from "@/components/seo/page-schema";
+import { pageMetadata, SITE_LAST_REVIEWED } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of use",
   description:
     "The terms that apply when you use the Purple Project website and its resources.",
-};
+  path: "/terms-of-use",
+  modifiedTime: SITE_LAST_REVIEWED,
+});
 
 export default function TermsOfUsePage() {
   return (
-    <LegalPage
+    <>
+      <PageSchema
+        path="/terms-of-use"
+        name="Terms of use"
+        description="The terms that apply when you use the Purple Project website and its resources."
+        dateModified={SITE_LAST_REVIEWED}
+        breadcrumb={[
+          { name: "Home", path: "/" },
+          { name: "Terms of use", path: "/terms-of-use" },
+        ]}
+      />
+
+      <LegalPage
       title="Terms of use"
       intro="These terms apply when you visit or use the Purple Project website. By using the site, you agree to them."
       updated="28 October 2026"
@@ -87,5 +103,6 @@ export default function TermsOfUsePage() {
         },
       ]}
     />
+    </>
   );
 }

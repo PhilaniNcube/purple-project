@@ -4,13 +4,22 @@ import { ArrowRight, HeartHandshake, Megaphone, Package, Users } from "lucide-re
 
 import { Container, Display, Eyebrow, Script, Section } from "@/components/ds";
 import { PageHero } from "@/components/page-hero";
+import { PageSchema } from "@/components/seo/page-schema";
 import { Button } from "@/components/ui/button";
+import { itemListSchema, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Stories and initiatives",
   description:
-    "The stories behind Purple Project and the campaigns that carry the message into schools, clinics and communities.",
-};
+    "Stories and initiatives from Purple Project: dignity drives, school talks, awareness campaigns and the people behind them.",
+  path: "/survivor-stories",
+  keywords: [
+    "Purple Project initiatives",
+    "cancer awareness campaigns South Africa",
+    "dignity drives",
+    "school HPV talks",
+  ],
+});
 
 const STORY_THEMES = [
   {
@@ -53,6 +62,24 @@ const INITIATIVES = [
 export default function SurvivorStoriesPage() {
   return (
     <main className="flex flex-1 flex-col">
+      <PageSchema
+        path="/survivor-stories"
+        name="Stories and initiatives"
+        description="The stories behind Purple Project and the campaigns that carry the message into schools, clinics and communities."
+        type="CollectionPage"
+        breadcrumb={[
+          { name: "Home", path: "/" },
+          { name: "Stories and initiatives", path: "/survivor-stories" },
+        ]}
+        include={[
+          itemListSchema({
+            path: "/survivor-stories",
+            name: "Purple Project initiatives",
+            items: INITIATIVES.map(({ title }) => ({ name: title })),
+          }),
+        ]}
+      />
+
       <PageHero
         eyebrow="Stories and initiatives"
         title="No one"

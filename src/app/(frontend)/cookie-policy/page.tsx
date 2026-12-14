@@ -1,16 +1,32 @@
 import type { Metadata } from "next";
 
 import { LegalPage } from "@/components/legal-page";
+import { PageSchema } from "@/components/seo/page-schema";
+import { pageMetadata, SITE_LAST_REVIEWED } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Cookie policy",
   description:
     "The cookies Purple Project uses, what they do and how you can manage them.",
-};
+  path: "/cookie-policy",
+  modifiedTime: SITE_LAST_REVIEWED,
+});
 
 export default function CookiePolicyPage() {
   return (
-    <LegalPage
+    <>
+      <PageSchema
+        path="/cookie-policy"
+        name="Cookie policy"
+        description="The cookies Purple Project uses, what they do and how you can manage them."
+        dateModified={SITE_LAST_REVIEWED}
+        breadcrumb={[
+          { name: "Home", path: "/" },
+          { name: "Cookie policy", path: "/cookie-policy" },
+        ]}
+      />
+
+      <LegalPage
       title="Cookie policy"
       intro="We keep cookies to a minimum. This page explains what they are, which ones the site uses and how you can control them."
       updated="28 October 2026"
@@ -50,5 +66,6 @@ export default function CookiePolicyPage() {
         },
       ]}
     />
+    </>
   );
 }

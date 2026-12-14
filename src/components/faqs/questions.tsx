@@ -8,19 +8,25 @@ import { Container, Section } from "@/components/ds";
 type Faq = {
   question: string;
   answer: ReactNode;
+  /** Plain-text version of the visible answer, used for FAQ structured data. */
+  schemaAnswer: string;
 };
 
 /** Questions and answers from 7. FAQs in the copy deck. */
-const FAQS: Faq[] = [
+export const FAQS: Faq[] = [
   {
     question: "What is Purple Project?",
     answer:
       "A South African movement, founded in 2022, breaking the silence around gynaecological cancer through education, early detection and practical support.",
+    schemaAnswer:
+      "Purple Project is a South African movement, founded in 2022, that breaks the silence around gynaecological cancer through education, early detection and practical support.",
   },
   {
     question: "Which cancers do you focus on?",
     answer:
       "All five gynaecological cancers: cervical, ovarian, uterine, vaginal and vulval.",
+    schemaAnswer:
+      "Purple Project focuses on all five gynaecological cancers: cervical, ovarian, uterine, vaginal and vulval.",
   },
   {
     question: "Can I donate items instead of money?",
@@ -37,11 +43,15 @@ const FAQS: Faq[] = [
         , and we&rsquo;ll arrange it.
       </>
     ),
+    schemaAnswer:
+      "Yes. Sanitary and toiletry items help Purple Project support women in cancer care. Use the pledge form on the Donate page and the team will arrange it.",
   },
   {
     question: "Do you work in schools?",
     answer:
       "Yes. We run HPV education in primary and secondary schools, and work with schools, parents and teachers to support vaccination registration.",
+    schemaAnswer:
+      "Yes. Purple Project runs HPV education in primary and secondary schools, and works with schools, parents and teachers to support vaccination registration.",
   },
   {
     question: "How can my business help?",
@@ -58,6 +68,8 @@ const FAQS: Faq[] = [
         .
       </>
     ),
+    schemaAnswer:
+      "Businesses can help through partnership, funding workshops, donating items or lending their platform to spread the message. Partner with Purple Project to start the conversation.",
   },
 ];
 

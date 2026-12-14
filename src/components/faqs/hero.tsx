@@ -53,7 +53,7 @@ export function FaqsHero() {
           </span>
         </h1>
 
-        <p className="mt-10 max-w-2xl text-base leading-relaxed text-pretty text-white/85 sm:mt-12 sm:text-lg">
+        <p className="mt-10 max-w-2xl text-base leading-relaxed text-pretty text-white/85 sm:mt-12 sm:text-lg" data-speakable>
           The things people ask us most, answered plainly. If yours isn&rsquo;t
           here, ask us. No question is too awkward.
         </p>
