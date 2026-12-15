@@ -7,6 +7,7 @@ import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
+import { PRODUCTION_SITE_URL } from './lib/site-url'
 import { Categories } from './collections/Categories'
 import { Comments } from './collections/Comments'
 import { Likes } from './collections/Likes'
@@ -73,6 +74,7 @@ export default buildConfig({
     defaultFromAddress: fromEmail.address,
     defaultFromName: fromEmail.name,
   }),
+  serverURL: PRODUCTION_SITE_URL,
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),

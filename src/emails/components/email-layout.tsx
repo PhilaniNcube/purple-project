@@ -35,9 +35,9 @@ type EmailLayoutProps = {
   category: string;
   headingLead: string;
   headingAccent: string;
-  submittedAt: string;
+  submittedAt?: string;
   replyToName?: string;
-  replyToEmail: string;
+  replyToEmail?: string;
   children: React.ReactNode;
 };
 
@@ -58,9 +58,10 @@ export function EmailLayout({
   replyToEmail,
   children,
 }: EmailLayoutProps) {
-  const replyTarget = replyToName
-    ? `${replyToName} (${replyToEmail})`
-    : replyToEmail;
+  const replyTarget =
+    replyToEmail && replyToName
+      ? `${replyToName} (${replyToEmail})`
+      : replyToEmail;
 
   return (
     <Html lang="en">
@@ -80,19 +81,23 @@ export function EmailLayout({
               <span style={styles.headingLead}>{headingLead} </span>
               <span style={styles.headingAccent}>{headingAccent}</span>
             </Heading>
-            <Text style={styles.timestamp}>Received {submittedAt}</Text>
+            {submittedAt ? (
+              <Text style={styles.timestamp}>Received {submittedAt}</Text>
+            ) : null}
           </Section>
 
           {/* Submission details */}
           <Section style={styles.contentSection}>
             {children}
 
-            <Section style={styles.replyBox}>
-              <Text style={styles.replyBoxText}>
-                <strong style={styles.replyBoxStrong}>Reply directly:</strong>{" "}
-                hit Reply in your mail app to write back to {replyTarget}.
-              </Text>
-            </Section>
+            {replyTarget ? (
+              <Section style={styles.replyBox}>
+                <Text style={styles.replyBoxText}>
+                  <strong style={styles.replyBoxStrong}>Reply directly:</strong>{" "}
+                  hit Reply in your mail app to write back to {replyTarget}.
+                </Text>
+              </Section>
+            ) : null}
           </Section>
 
           {/* Footer */}

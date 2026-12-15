@@ -1,5 +1,8 @@
 import type { CollectionConfig } from 'payload'
+import { render } from 'react-email'
 
+import { ResetPasswordEmail } from '../emails/reset-password'
+import { PRODUCTION_SITE_URL } from '../lib/site-url'
 import { adminOrSelf, canAccessAdmin, getRoles, isAdmin } from '../access'
 
 export const Users: CollectionConfig = {
@@ -9,7 +12,24 @@ export const Users: CollectionConfig = {
     useAsTitle: 'email',
     defaultColumns: ['name', 'email', 'roles', 'updatedAt'],
   },
-  auth: true,
+  auth: {
+    forgotPassword: {
+      generateEmailHTML: async ({ token, user } = {}) => {
+        if (!token || !user?.email) return ''
+
+        const resetUrl = `${PRODUCTION_SITE_URL}/admin/reset/${encodeURIComponent(token)}`
+
+        return render(
+          ResetPasswordEmail({
+            email: user.email,
+            name: user.name,
+            resetUrl,
+          }),
+        )
+      },
+      generateEmailSubject: () => 'Reset your Purple Project password',
+    },
+  },
   access: {
     admin: canAccessAdmin,
     create: isAdmin,
