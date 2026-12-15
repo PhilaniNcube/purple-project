@@ -7,6 +7,7 @@ import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
+import { getRoles } from './access'
 import { PRODUCTION_SITE_URL } from './lib/site-url'
 import { Categories } from './collections/Categories'
 import { Comments } from './collections/Comments'
@@ -90,6 +91,23 @@ export default buildConfig({
   plugins: [
     s3Storage({
       enabled: r2Configured,
+      /**
+       * Upload files straight from the browser to R2 using short-lived presigned
+       * PUT URLs. This bypasses Vercel's 4.5 MB serverless request-body limit,
+       * which matters for PDFs and other large documents.
+       *
+       * The browser uploads to R2, then Payload verifies a signed receipt and
+       * creates the Media document. Access mirrors the Media collection: only
+       * admins and editors may upload. Requires a CORS policy on the R2 bucket
+       * allowing PUT from the site origin with Content-Type, Content-Length
+       * and If-None-Match headers.
+       */
+      clientUploads: {
+        access: ({ req }) => {
+          const roles = getRoles(req.user)
+          return roles.includes('admin') || roles.includes('editor')
+        },
+      },
       collections: {
         media: {
           disablePayloadAccessControl: true,
