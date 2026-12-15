@@ -22,6 +22,12 @@ import type { Category, Resource } from '@/payload-types'
 /** How many resources the initiatives grid shows at once. */
 export const INITIATIVES_RESOURCE_LIMIT = 6
 
+/** How many related resources the article sidebar shows. */
+export const RELATED_RESOURCE_LIMIT = 3
+
+/** Upper bound on the candidate pool used to rank related resources. */
+const RELATED_RESOURCE_POOL_LIMIT = 60
+
 /**
  * All categories, alphabetically. Cached for hours because the taxonomy
  * changes rarely; served in the static shell so the filter tabs are part of
@@ -78,6 +84,63 @@ export async function getLatestResources({
   })
 
   return docs
+}
+
+/**
+ * Published resources related to the one being read, ranked by shared
+ * categories first, then matching resource type, then the collection's default
+ * featured / newest order. The current resource is always excluded.
+ */
+export async function getRelatedResources({
+  categoryIds = [],
+  limit = RELATED_RESOURCE_LIMIT,
+  resourceId,
+  resourceType,
+}: {
+  categoryIds?: number[]
+  limit?: number
+  resourceId: number
+  resourceType?: Resource['resourceType']
+}): Promise<Resource[]> {
+  'use cache'
+  cacheLife('minutes')
+  cacheTag('resources')
+
+  const payload = await getPayloadClient()
+  const categorySet = new Set(categoryIds)
+
+  const { docs } = await payload.find({
+    collection: 'resources',
+    depth: 2,
+    limit: RELATED_RESOURCE_POOL_LIMIT,
+    overrideAccess: false,
+    sort: '-featured,-publishDate',
+    where: {
+      _status: { equals: 'published' },
+      id: { not_equals: resourceId },
+    },
+  })
+
+  return docs
+    .map((resource, index) => {
+      const sharedCategories = (resource.categories ?? [])
+        .map((category) =>
+          typeof category === 'number' ? category : category?.id,
+        )
+        .filter((id): id is number => typeof id === 'number' && categorySet.has(id))
+        .length
+      const typeMatch =
+        resourceType && resource.resourceType === resourceType ? 3 : 0
+
+      return {
+        index,
+        resource,
+        score: sharedCategories * 10 + typeMatch,
+      }
+    })
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .slice(0, limit)
+    .map(({ resource }) => resource)
 }
 
 /**
