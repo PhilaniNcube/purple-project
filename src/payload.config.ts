@@ -1,4 +1,5 @@
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import { resendAdapter } from '@payloadcms/email-resend'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { s3Storage } from '@payloadcms/storage-s3'
 import path from 'path'
@@ -22,6 +23,28 @@ const dirname = path.dirname(filename)
  * uploads go to local disk in development and switch over to R2 the moment
  * the credentials are added — no code change required.
  */
+const DEFAULT_FROM_EMAIL = 'Purple Project <desk@purpleproject.co.za>'
+
+/**
+ * Payload's Resend adapter takes the sender name and address separately,
+ * while RESEND_FROM_EMAIL (shared with the form emails) uses the
+ * `Name <address>` format. Split it here so both stay in sync.
+ */
+function parseFromEmail(value: string): { address: string; name: string } {
+  const match = value.match(/^\s*(.*?)\s*<([^>]+)>\s*$/)
+  if (match) {
+    return {
+      name: match[1] || 'Purple Project',
+      address: match[2].trim(),
+    }
+  }
+  return { name: 'Purple Project', address: value.trim() }
+}
+
+const fromEmail = parseFromEmail(
+  process.env.RESEND_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL,
+)
+
 /** Public bucket base URL, without a trailing slash. */
 const r2PublicUrl = (process.env.R2_PUBLIC_URL || '').replace(/\/+$/, '')
 
@@ -45,6 +68,11 @@ export default buildConfig({
   },
   collections: [Users, Media, Categories, Resources, Comments, Likes],
   editor: lexicalEditor(),
+  email: resendAdapter({
+    apiKey: process.env.RESEND_API_KEY || '',
+    defaultFromAddress: fromEmail.address,
+    defaultFromName: fromEmail.name,
+  }),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
