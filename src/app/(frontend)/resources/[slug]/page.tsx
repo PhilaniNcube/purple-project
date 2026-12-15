@@ -86,15 +86,15 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
       .filter((label): label is string => Boolean(label)),
     ...(image
       ? {
-          images: [
-            {
-              url: absoluteUrl(image),
-              alt: cover?.alt ?? resource.title,
-              width: cover?.sizes?.feature?.width ?? undefined,
-              height: cover?.sizes?.feature?.height ?? undefined,
-            },
-          ],
-        }
+        images: [
+          {
+            url: absoluteUrl(image),
+            alt: cover?.alt ?? resource.title,
+            width: cover?.sizes?.feature?.width ?? undefined,
+            height: cover?.sizes?.feature?.height ?? undefined,
+          },
+        ],
+      }
       : {}),
   });
 }
@@ -183,9 +183,9 @@ export default async function ResourcePage({ params }: Args) {
           </Link>
 
           <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3">
-            <Eyebrow rule className="text-brand-700">
+            <p className="text-brand-700">
               {labelForResourceType(resource.resourceType)}
-            </Eyebrow>
+            </p>
 
             {date ? (
               <time

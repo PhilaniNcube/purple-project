@@ -22,9 +22,7 @@ export function RelatedResources({ resources }: { resources: Resource[] }) {
       className="lg:sticky lg:top-28"
     >
       <div className="bg-lavender p-5 sm:p-6">
-        <Eyebrow rule className="text-brand-700">
-          Keep reading
-        </Eyebrow>
+
 
         <h2
           id="related-resources-heading"
@@ -42,7 +40,7 @@ export function RelatedResources({ resources }: { resources: Resource[] }) {
           {resources.slice(0, 3).map((resource) => {
             const cover =
               typeof resource.coverImage === "object" &&
-              resource.coverImage !== null
+                resource.coverImage !== null
                 ? resource.coverImage
                 : null;
             const coverUrl = cover?.sizes?.card?.url ?? cover?.url ?? null;
