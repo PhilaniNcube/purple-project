@@ -11,7 +11,7 @@ export const Categories: CollectionConfig = {
     group: 'Content',
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', 'updatedAt'],
-    description: 'Topics used to categorise and filter resources.',
+    description: 'Topics used to categorise and filter resources and downloads.',
   },
   access: {
     create: isAdminOrEditor,
@@ -20,13 +20,14 @@ export const Categories: CollectionConfig = {
     update: isAdminOrEditor,
   },
   /**
-   * A category rename or removal changes both the filter tabs (`'categories'`)
-   * and the cached resources grid, which stores the populated category objects
-   * (`'resources'`), so both tags are dropped.
+   * A category rename or removal changes the filter tabs (`'categories'`),
+   * the cached resources grid (`'resources'`), and the cached downloads grid
+   * (`'downloads'`), which store populated category objects, so all three tags
+   * are dropped.
    */
   hooks: {
-    afterChange: [() => revalidatePublicCache('categories', 'resources')],
-    afterDelete: [() => revalidatePublicCache('categories', 'resources')],
+    afterChange: [() => revalidatePublicCache('categories', 'resources', 'downloads')],
+    afterDelete: [() => revalidatePublicCache('categories', 'resources', 'downloads')],
   },
   fields: [
     {

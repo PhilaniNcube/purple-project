@@ -10,6 +10,7 @@ import sharp from 'sharp'
 import { PRODUCTION_SITE_URL } from './lib/site-url'
 import { Categories } from './collections/Categories'
 import { Comments } from './collections/Comments'
+import { Downloads } from './collections/Downloads'
 import { Likes } from './collections/Likes'
 import { Media } from './collections/Media'
 import { Resources } from './collections/Resources'
@@ -67,7 +68,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Categories, Resources, Comments, Likes],
+  collections: [Users, Media, Categories, Resources, Downloads, Comments, Likes],
   editor: lexicalEditor(),
   email: resendAdapter({
     apiKey: process.env.RESEND_API_KEY || '',

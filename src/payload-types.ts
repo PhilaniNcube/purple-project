@@ -71,6 +71,7 @@ export interface Config {
     media: Media;
     categories: Category;
     resources: Resource;
+    downloads: Download;
     comments: Comment;
     likes: Like;
     'payload-kv': PayloadKv;
@@ -84,6 +85,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     resources: ResourcesSelect<false> | ResourcesSelect<true>;
+    downloads: DownloadsSelect<false> | DownloadsSelect<true>;
     comments: CommentsSelect<false> | CommentsSelect<true>;
     likes: LikesSelect<false> | LikesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -163,7 +165,7 @@ export interface User {
 export interface Media {
   id: number;
   /**
-   * Describe the image for screen readers. Not needed for PDFs.
+   * Describe the image for screen readers. Not needed for PDFs or other documents.
    */
   alt?: string | null;
   caption?: string | null;
@@ -207,7 +209,7 @@ export interface Media {
   };
 }
 /**
- * Topics used to categorise and filter resources.
+ * Topics used to categorise and filter resources and downloads.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "categories".
@@ -292,6 +294,53 @@ export interface Resource {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Downloadable PDFs, factsheets, posters, guides and toolkits shown on /downloads.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "downloads".
+ */
+export interface Download {
+  id: number;
+  title: string;
+  /**
+   * One or two sentences explaining what is inside the document.
+   */
+  description: string;
+  /**
+   * The downloadable file — e.g. a PDF factsheet, brochure, poster or toolkit.
+   */
+  file: number | Media;
+  documentType: 'factsheet' | 'guide' | 'poster' | 'toolkit' | 'report' | 'brochure' | 'form' | 'other';
+  /**
+   * Used to filter the downloads page.
+   */
+  categories?: (number | Category)[] | null;
+  /**
+   * Optional preview image or cover thumbnail shown on the card.
+   */
+  coverImage?: (number | null) | Media;
+  /**
+   * Optional, e.g. English, isiXhosa, Afrikaans.
+   */
+  language?: string | null;
+  /**
+   * Optional page count shown alongside the file size.
+   */
+  pageCount?: number | null;
+  /**
+   * Used in the page URL. Generated from the title when left blank.
+   */
+  slug: string;
+  publishDate?: string | null;
+  /**
+   * Featured downloads appear first on /downloads.
+   */
+  featured?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * Reader comments held for moderation. Approve a comment to publish it on the resource page.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -368,6 +417,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'resources';
         value: number | Resource;
+      } | null)
+    | ({
+        relationTo: 'downloads';
+        value: number | Download;
       } | null)
     | ({
         relationTo: 'comments';
@@ -532,6 +585,26 @@ export interface ResourcesSelect<T extends boolean = true> {
   publishDate?: T;
   featured?: T;
   seoDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "downloads_select".
+ */
+export interface DownloadsSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  file?: T;
+  documentType?: T;
+  categories?: T;
+  coverImage?: T;
+  language?: T;
+  pageCount?: T;
+  slug?: T;
+  publishDate?: T;
+  featured?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

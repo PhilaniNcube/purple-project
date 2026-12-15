@@ -1,3 +1,5 @@
+import { labelForDownloadType } from "@/lib/download-format";
+import { getAllPublishedDownloads } from "@/lib/downloads";
 import { getAllPublishedResources } from "@/lib/resources";
 import { labelForResourceType } from "@/lib/resource-format";
 import {
@@ -10,7 +12,7 @@ import {
   SITE_URL,
   SOCIAL_PROFILES,
 } from "@/lib/seo";
-import type { Resource } from "@/payload-types";
+import type { Download, Resource } from "@/payload-types";
 
 /**
  * `/llms.txt` — a plain-language map of the site for large language models and
@@ -34,8 +36,32 @@ function resourceLine(resource: Resource): string {
   return `- [${resource.title}](${SITE_URL}/resources/${resource.slug}): ${summary}${meta ? ` (${meta})` : ""}`;
 }
 
+function downloadLine(download: Download): string {
+  const description = download.description?.replace(/\s+/g, " ").trim();
+  const file =
+    typeof download.file === "object" && download.file !== null
+      ? download.file
+      : null;
+  const targetUrl = file?.url
+    ? file.url.startsWith("http")
+      ? file.url
+      : `${SITE_URL}${file.url}`
+    : `${SITE_URL}/downloads`;
+  const published = download.publishDate?.slice(0, 10);
+  const meta = [
+    labelForDownloadType(download.documentType),
+    download.language?.trim() || null,
+    published ? `published ${published}` : null,
+  ]
+    .filter(Boolean)
+    .join(", ");
+
+  return `- [${download.title}](${targetUrl}): ${description}${meta ? ` (${meta})` : ""}`;
+}
+
 export async function GET() {
   let resources: Resource[] = [];
+  let downloads: Download[] = [];
 
   try {
     resources = await getAllPublishedResources();
@@ -43,10 +69,21 @@ export async function GET() {
     console.error("[llms.txt] Could not load resources", error);
   }
 
+  try {
+    downloads = await getAllPublishedDownloads();
+  } catch (error) {
+    console.error("[llms.txt] Could not load downloads", error);
+  }
+
   const resourceSection =
     resources.length > 0
       ? resources.map(resourceLine).join("\n")
       : "- No resources have been published yet.";
+
+  const downloadSection =
+    downloads.length > 0
+      ? downloads.map(downloadLine).join("\n")
+      : "- No downloads have been published yet.";
 
   const body = `# ${SITE_NAME}
 
@@ -88,6 +125,7 @@ Purple Project is a South African non-profit movement founded in 2022. We break 
 - [Partner with us](${SITE_URL}/partner-with-us): Partnership and sponsorship enquiries.
 - [Share your story](${SITE_URL}/share-your-story): Submit a patient, caregiver or community story.
 - [Resources](${SITE_URL}/resources): Articles, papers, guides and reports.
+- [Downloads](${SITE_URL}/downloads): Downloadable PDFs, factsheets, posters, guides and toolkits.
 - [FAQs](${SITE_URL}/faqs): Common questions about the movement, our focus and how to help.
 - [Quiz](${SITE_URL}/quiz): A seven-question gynaecological cancer knowledge quiz.
 - [Partners](${SITE_URL}/partners): The organisations we work alongside.
@@ -96,6 +134,10 @@ Purple Project is a South African non-profit movement founded in 2022. We break 
 ## Resources
 
 ${resourceSection}
+
+## Downloads
+
+${downloadSection}
 
 ## How to cite
 

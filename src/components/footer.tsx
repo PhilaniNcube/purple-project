@@ -152,7 +152,7 @@ const footerColumns: FooterColumn[] = [
     links: [
       { label: "Blog", href: "/resources" },
       { label: "Articles", href: "/resources" },
-      { label: "Downloads", href: "/resources" },
+      { label: "Downloads", href: "/downloads" },
       { label: "Take the quiz", href: "/quiz" },
     ],
   },
